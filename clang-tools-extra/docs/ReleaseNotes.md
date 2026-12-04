@@ -119,6 +119,27 @@ infrastructure are described first, followed by tool-specific sections.
   Finds uses of `#pragma comment` and, for `lib` or `linker` comments, suggests
   using the build system for improved portability.
 
+- New {doc}`pybind-call-guard-init
+  <clang-tidy/checks/pybind/call-guard-init>` check.
+
+  Finds instances where `call_guard<gil_scoped_release>()` (or a custom wrapper
+  around `gil_scoped_release`) is passed alongside `py::init(...)` or
+  `nb::init<...>()` in pybind11/nanobind class definitions.
+
+- New {doc}`pybind-cast-in-lock
+  <clang-tidy/checks/pybind/cast-in-lock>` check.
+
+  Finds calls to `pybind11::cast`, `pybind11::handle::cast`, `nanobind::cast`,
+  or `gil_scoped_acquire` executed while holding a synchronization lock guard.
+
+- New {doc}`pybind-static-init-python
+  <clang-tidy/checks/pybind/static-init-python>` check.
+
+  Finds static and thread-local initializers that invoke Python (risking
+  `__cxa_guard`/GIL deadlocks or running before `Py_Initialize()`) and static or
+  thread-local owning `object` variables whose destructors run after
+  `Py_Finalize()` or without the GIL.
+
 - New {doc}`readability-redundant-zero-initializer
   <clang-tidy/checks/readability/redundant-zero-initializer>` check.
 

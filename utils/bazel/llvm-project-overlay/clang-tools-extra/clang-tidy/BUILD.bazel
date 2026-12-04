@@ -136,6 +136,14 @@ clang_tidy_library(
 )
 
 clang_tidy_library(
+    name = "pybind",
+    deps = [
+        ":lib",
+        ":utils",
+    ],
+)
+
+clang_tidy_library(
     name = "utils",
     deps = [
         ":lib",
@@ -366,6 +374,7 @@ CHECKS = [
     ":openmp",
     ":performance",
     ":portability",
+    ":pybind",
     ":readability",
 ] + select({
     ":static_analyzer_enabled": [":mpi"],
