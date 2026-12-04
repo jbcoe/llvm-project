@@ -119,6 +119,13 @@ infrastructure are described first, followed by tool-specific sections.
   Finds uses of `#pragma comment` and, for `lib` or `linker` comments, suggests
   using the build system for improved portability.
 
+- New {doc}`pybind-call-guard-init
+  <clang-tidy/checks/pybind/call-guard-init>` check.
+
+  Finds instances where `call_guard<gil_scoped_release>()` (or a custom wrapper
+  around `gil_scoped_release`) is passed alongside `py::init(...)` or
+  `nb::init<...>()` in pybind11/nanobind class definitions.
+
 - New {doc}`readability-redundant-zero-initializer
   <clang-tidy/checks/readability/redundant-zero-initializer>` check.
 
