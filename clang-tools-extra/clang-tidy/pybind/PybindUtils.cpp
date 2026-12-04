@@ -108,6 +108,23 @@ bool isOwningPyObject(QualType QT) {
   return isOrDerivesFromPybindType(RD, "object");
 }
 
+bool isAllocatingOwningPyObject(QualType QT) {
+  if (QT.isNull() || !isOwningPyObject(QT))
+    return false;
+  const CXXRecordDecl *RD =
+      QT.getNonReferenceType().getCanonicalType()->getAsCXXRecordDecl();
+  if (!RD || !isInPybindOrNanobindNamespace(RD))
+    return false;
+  // Built-in pybind11/nanobind owning subtypes whose 0-arg constructors
+  // allocate a Python object and require the GIL. Exact `object` and user
+  // subclasses (e.g. `nb_class_ptr<T>`) are null-initialized.
+  const StringRef Name = RD->getName();
+  return Name == "dict" || Name == "list" || Name == "str" || Name == "bytes" ||
+         Name == "set" || Name == "tuple" || Name == "bytearray" ||
+         Name == "slice" || Name == "int_" || Name == "float_" ||
+         Name == "bool_";
+}
+
 static bool isKnownOwningContainerTemplate(StringRef QName) {
   return QName == "std::vector" || QName == "std::list" ||
          QName == "std::deque" || QName == "std::set" ||

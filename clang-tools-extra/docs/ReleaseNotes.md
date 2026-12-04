@@ -132,6 +132,14 @@ infrastructure are described first, followed by tool-specific sections.
   Finds calls to `pybind11::cast`, `pybind11::handle::cast`, `nanobind::cast`,
   or `gil_scoped_acquire` executed while holding a synchronization lock guard.
 
+- New {doc}`pybind-static-init-python
+  <clang-tidy/checks/pybind/static-init-python>` check.
+
+  Finds static and thread-local initializers that invoke Python (risking
+  `__cxa_guard`/GIL deadlocks or running before `Py_Initialize()`) and static or
+  thread-local owning `object` variables whose destructors run after
+  `Py_Finalize()` or without the GIL.
+
 - New {doc}`readability-redundant-zero-initializer
   <clang-tidy/checks/readability/redundant-zero-initializer>` check.
 

@@ -15,5 +15,6 @@ static_library("pybind") {
     "CastInLockCheck.cpp",
     "PybindTidyModule.cpp",
     "PybindUtils.cpp",
+    "StaticInitPythonCheck.cpp",
   ]
 }

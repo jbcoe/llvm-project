@@ -8,6 +8,7 @@ add_clang_library(clangTidyPybindModule STATIC
   CastInLockCheck.cpp
   PybindTidyModule.cpp
   PybindUtils.cpp
+  StaticInitPythonCheck.cpp
 
   LINK_LIBS
   clangTidy

@@ -39,6 +39,11 @@ bool isOrDerivesFromPybindType(const CXXRecordDecl *RD, StringRef BaseName);
 /// `nanobind::object`.
 bool isOwningPyObject(QualType QT);
 
+/// Returns true if \p QT is an owning `object` subtype whose default (0-arg)
+/// constructor allocates a Python object and requires the GIL (e.g., `dict`,
+/// `list`, `str`, `bytes`, `set`, `tuple`), excluding exact `object`.
+bool isAllocatingOwningPyObject(QualType QT);
+
 /// Returns true if \p QT is or owns a `pybind11::object` or `nanobind::object`
 /// (e.g., `std::vector<py::bytes>`, `std::map<K, py::object>`, or a struct
 /// with an owning member). Returns false for reference types.

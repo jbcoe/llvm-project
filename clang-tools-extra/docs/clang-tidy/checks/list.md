@@ -383,6 +383,7 @@ readability/*
 | {doc}`portability-template-virtual-member-function <portability/template-virtual-member-function>` |  |
 | {doc}`pybind-call-guard-init <pybind/call-guard-init>` | Yes |
 | {doc}`pybind-cast-in-lock <pybind/cast-in-lock>` |  |
+| {doc}`pybind-static-init-python <pybind/static-init-python>` |  |
 | {doc}`readability-ambiguous-smartptr-reset-call <readability/ambiguous-smartptr-reset-call>` | Yes |
 | {doc}`readability-avoid-const-params-in-decls <readability/avoid-const-params-in-decls>` | Yes |
 | {doc}`readability-avoid-nested-conditional-operator <readability/avoid-nested-conditional-operator>` |  |

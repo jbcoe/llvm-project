@@ -10,6 +10,7 @@
 #include "../ClangTidyModule.h"
 #include "CallGuardInitCheck.h"
 #include "CastInLockCheck.h"
+#include "StaticInitPythonCheck.h"
 
 namespace clang::tidy {
 namespace pybind {
@@ -20,6 +21,8 @@ public:
   void addCheckFactories(ClangTidyCheckFactories &CheckFactories) override {
     CheckFactories.registerCheck<CallGuardInitCheck>("pybind-call-guard-init");
     CheckFactories.registerCheck<CastInLockCheck>("pybind-cast-in-lock");
+    CheckFactories.registerCheck<StaticInitPythonCheck>(
+        "pybind-static-init-python");
   }
 };
 
