@@ -126,6 +126,12 @@ infrastructure are described first, followed by tool-specific sections.
   around `gil_scoped_release`) is passed alongside `py::init(...)` or
   `nb::init<...>()` in pybind11/nanobind class definitions.
 
+- New {doc}`pybind-cast-in-lock
+  <clang-tidy/checks/pybind/cast-in-lock>` check.
+
+  Finds calls to `pybind11::cast`, `pybind11::handle::cast`, `nanobind::cast`,
+  or `gil_scoped_acquire` executed while holding a synchronization lock guard.
+
 - New {doc}`readability-redundant-zero-initializer
   <clang-tidy/checks/readability/redundant-zero-initializer>` check.
 
